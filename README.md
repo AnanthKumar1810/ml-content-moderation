@@ -1,5 +1,11 @@
 # 🛡️ Real-Time Content Moderation — DistilBERT + ONNX
 
+## Review the project
+
+**Follow a moderation score to the model.** Review the reported evaluation split and ONNX inference path. To repeat inference, follow the setup and export a trained model first.
+
+[Training](train.py) · [Export tooling](quantize.py) · [Tests](tests/)
+
 > **Resume Bullets:**  
 > • Fine-tuned DistilBERT on 200K labelled social media posts.  
 > • Achieved 91% precision at <50ms inference latency using ONNX optimization.
