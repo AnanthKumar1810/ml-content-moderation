@@ -38,6 +38,10 @@ class ONNXModerationInference:
         self.labels = ["benign", "toxic"]
 
     def predict(self, texts: List[str]) -> List[Dict]:
+        if isinstance(texts, str) or not all(isinstance(text, str) for text in texts):
+            raise TypeError("Pass a list of strings")
+        if not texts:
+            return []
         enc = self.tokenizer(
             texts,
             truncation=True,
