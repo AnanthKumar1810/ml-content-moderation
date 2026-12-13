@@ -151,7 +151,7 @@ class ToxicityClassifier:
 
     def export_onnx(self, path: str = "models/toxicity_classifier.onnx"):
         """Export to ONNX for <50ms CPU inference."""
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         dummy = self.tokenizer(
             ["sample text"], truncation=True, padding="max_length",
             max_length=self.max_len, return_tensors="pt"
@@ -159,7 +159,7 @@ class ToxicityClassifier:
         self.model.eval()
         torch.onnx.export(
             self.model,
-            (dummy["input_ids"], dummy["attention_mask"]),
+            (dummy["input_ids"].to(self.device), dummy["attention_mask"].to(self.device)),
             path,
             input_names=["input_ids", "attention_mask"],
             output_names=["logits"],
